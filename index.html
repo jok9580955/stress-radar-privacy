@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="压力雷达 - 隐私政策。了解我们如何保护您的健康数据隐私。">
+    <title>压力雷达 - 隐私政策</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0A0E27;
+            --bg-secondary: #151937;
+            --bg-card: rgba(28, 33, 71, 0.6);
+            --accent-cyan: #00D4FF;
+            --accent-purple: #A855F7;
+            --accent-green: #4FFFB0;
+            --accent-gold: #FFD700;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-tertiary: rgba(255, 255, 255, 0.45);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --card-radius: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary), #1A1F4E);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* 动态背景粒子 */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* 雷达扫描背景 */
+        .radar-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.03;
+        }
+
+        .radar-ring {
+            position: absolute;
+            border: 1px solid var(--accent-cyan);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .radar-ring:nth-child(1) { width: 200px; height: 200px; }
+        .radar-ring:nth-child(2) { width: 400px; height: 400px; }
+        .radar-ring:nth-child(3) { width: 600px; height: 600px; }
+        .radar-ring:nth-child(4) { width: 800px; height: 800px; }
+
+        .radar-sweep {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 2px;
+            transform-origin: left center;
+            background: linear-gradient(90deg, var(--accent-cyan), transparent);
+            animation: sweep 4s linear infinite;
+        }
+
+        @keyframes sweep {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 主容器 */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* 头部 */
+        .header {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .header-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.2), transparent 70%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .header-icon::before {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50%;
+            animation: pulse-ring 2s ease-in-out infinite;
+        }
+
+        .header-icon::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(0, 212, 255, 0.4);
+            border-radius: 50%;
+        }
+
+        @keyframes pulse-ring {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+        }
+
+        .header-icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--accent-cyan);
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .header .subtitle {
+            font-size: 1rem;
+            color: var(--text-tertiary);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .header .update-date {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 6px 16px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+        }
+
+        /* 重要提示横幅 */
+        .privacy-banner {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            background: linear-gradient(135deg, rgba(79, 255, 176, 0.08), rgba(0, 212, 255, 0.05));
+            border: 1px solid rgba(79, 255, 176, 0.2);
+            border-radius: var(--card-radius);
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .privacy-banner .shield-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: rgba(79, 255, 176, 0.15);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .privacy-banner .banner-text {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .privacy-banner .banner-text strong {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        /* 内容卡片 */
+        .section {
+            margin-bottom: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--card-radius);
+            backdrop-filter: blur(20px);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 24px 0;
+        }
+
+        .section-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .section-header h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .section-body {
+            padding: 16px 24px 24px;
+        }
+
+        .section-body p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            margin-bottom: 12px;
+            line-height: 1.9;
+        }
+
+        .section-body ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .section-body li {
+            position: relative;
+            padding: 8px 0 8px 28px;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        .section-body li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 16px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+        }
+
+        .section-body li strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* 不同的图标颜色 */
+        .icon-cyan { background: rgba(0, 212, 255, 0.15); }
+        .icon-green { background: rgba(79, 255, 176, 0.15); }
+        .icon-purple { background: rgba(168, 85, 247, 0.15); }
+        .icon-gold { background: rgba(255, 215, 0, 0.15); }
+        .icon-pink { background: rgba(255, 107, 157, 0.15); }
+        .icon-red { background: rgba(255, 107, 107, 0.15); }
+
+        /* 数据类型表格 */
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 12px 0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .data-table th {
+            background: rgba(0, 212, 255, 0.08);
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table td {
+            padding: 10px 16px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-green {
+            background: rgba(79, 255, 176, 0.15);
+            color: var(--accent-green);
+        }
+
+        .badge-cyan {
+            background: rgba(0, 212, 255, 0.15);
+            color: var(--accent-cyan);
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 48px 0 24px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 48px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .footer-logo span {
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer p {
+            color: var(--text-tertiary);
+            font-size: 0.8rem;
+        }
+
+        .footer .contact-link {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .footer .contact-link:hover {
+            opacity: 0.8;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            .container {
+                padding: 20px 16px 60px;
+            }
+
+            .header {
+                padding: 40px 0 30px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-body {
+                padding: 12px 16px 20px;
+            }
+
+            .section-header {
+                padding: 16px 16px 0;
+            }
+
+            .privacy-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 8px 10px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* 滚动条 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 212, 255, 0.2);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 212, 255, 0.4);
+        }
+
+        /* 进入动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.15s; }
+        .section:nth-child(3) { animation-delay: 0.2s; }
+        .section:nth-child(4) { animation-delay: 0.25s; }
+        .section:nth-child(5) { animation-delay: 0.3s; }
+        .section:nth-child(6) { animation-delay: 0.35s; }
+        .section:nth-child(7) { animation-delay: 0.4s; }
+        .section:nth-child(8) { animation-delay: 0.45s; }
+    </style>
+</head>
+<body>
+
+<!-- 背景粒子 -->
+<div class="bg-particles" id="particles"></div>
+
+<!-- 雷达背景 -->
+<div class="radar-bg">
+    <div class="radar-ring"></div>
+    <div class="radar-ring"></div>
+    <div class="radar-ring"></div>
+    <div class="radar-ring"></div>
+    <div class="radar-sweep"></div>
+</div>
+
+<div class="container">
+    <!-- 头部 -->
+    <header class="header fade-in">
+        <div class="header-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="6"/>
+                <circle cx="12" cy="12" r="2"/>
+                <line x1="12" y1="2" x2="12" y2="6"/>
+                <line x1="12" y1="18" x2="12" y2="22"/>
+                <line x1="2" y1="12" x2="6" y2="12"/>
+                <line x1="18" y1="12" x2="22" y2="12"/>
+            </svg>
+        </div>
+        <h1>隐私政策</h1>
+        <p class="subtitle">PRIVACY POLICY</p>
+        <span class="update-date">📅 更新日期：2026年3月28日</span>
+    </header>
+
+    <!-- 隐私横幅 -->
+    <div class="privacy-banner fade-in">
+        <div class="shield-icon">🛡️</div>
+        <div class="banner-text">
+            <strong>您的隐私是我们的最高优先级。</strong><br>
+            压力雷达承诺：所有健康数据<strong>仅存储在您的设备上</strong>，绝不上传至任何服务器，绝不与任何第三方共享。
+        </div>
+    </div>
+
+    <!-- 第一节：概述 -->
+    <div class="section fade-in">
+        <div class="section-header">
+            <div class="section-icon icon-cyan">📋</div>
+            <h2>一、概述</h2>
+        </div>
+        <div class="section-body">
+            <p>「压力雷达」（以下简称"本应用"）是一款基于 Apple HealthKit 数据的智能压力监测应用。本应用通过分析心率变异性（HRV）、心率、睡眠、运动等健康指标，帮助用户了解和管理自身压力水平。</p>
+            <p>本隐私政策旨在向您说明，我们如何收集、使用和保护您的个人信息。请在使用本应用前仔细阅读本政策。</p>
+        </div>
+    </div>
+
+    <!-- 第二节：数据收集 -->
+    <div class="section fade-in">
+        <div class="section-header">
+            <div class="section-icon icon-green">📊</div>
+            <h2>二、我们收集的数据</h2>
+        </div>
+        <div class="section-body">
+            <p>本应用通过 Apple HealthKit 读取以下健康数据，用于压力分析：</p>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>数据类型</th>
+                        <th>用途</th>
+                        <th>存储位置</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>❤️ 心率 (HR)</td>
+                        <td>计算实时压力评分</td>
+                        <td><span class="badge badge-green">仅本地</span></td>
+                    </tr>
+                    <tr>
+                        <td>💓 心率变异性 (HRV)</td>
+                        <td>核心压力指标分析</td>
+                        <td><span class="badge badge-green">仅本地</span></td>
+                    </tr>
+                    <tr>
+                        <td>😴 睡眠数据</td>
+                        <td>评估睡眠对压力的影响</td>
+                        <td><span class="badge badge-green">仅本地</span></td>
+                    </tr>
+                    <tr>
+                        <td>🚶 步数</td>
+                        <td>分析运动与压力的关联</td>
+                        <td><span class="badge badge-green">仅本地</span></td>
+                    </tr>
+                    <tr>
+                        <td>🔥 活动能量</td>
+                        <td>综合健康状态评估</td>
+                        <td><span class="badge badge-green">仅本地</span></td>
+                    </tr>
+                    <tr>
+                        <td>😊 情绪记录</td>
+                        <td>用户主动记录的情绪日志</td>
+                        <td><span class="badge badge-green">仅本地</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 第三节：数据使用 -->
+    <div class="section fade-in">
+        <div class="section-header">
+            <div class="section-icon icon-purple">🔬</div>
+            <h2>三、数据如何使用</h2>
+        </div>
+        <div class="section-body">
+            <p>您的健康数据仅用于以下目的：</p>
+            <ul>
+                <li><strong>压力评分计算</strong> — 基于 HRV 和心率数据，使用科学算法计算实时压力指数</li>
+                <li><strong>趋势分析</strong> — 分析压力变化趋势，生成每日、每周、每月的压力报告</li>
+                <li><strong>智能洞察</strong> — 识别压力高峰时段，提供个性化健康建议</li>
+                <li><strong>呼吸训练效果评估</strong> — 对比训练前后的压力变化，评估训练效果</li>
+                <li><strong>情绪追踪</strong> — 关联情绪记录与压力数据，帮助用户理解情绪与压力的关系</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 第四节：数据存储 -->
+    <div class="section fade-in">
+        <div class="section-header">
+            <div class="section-icon icon-green">💾</div>
+            <h2>四、数据存储与安全</h2>
+        </div>
+        <div class="section-body">
+            <ul>
+                <li><strong>完全本地存储</strong> — 所有数据仅存储在您的 iPhone 设备上，使用 iOS 系统级安全沙盒保护</li>
+                <li><strong>无云端同步</strong> — 本应用不使用任何云服务器，不进行任何网络数据传输</li>
+                <li><strong>无第三方 SDK</strong> — 本应用不集成任何第三方数据分析、广告或追踪 SDK</li>
+                <li><strong>加密保护</strong> — 数据受 iOS 系统级加密保护，只有解锁设备后才能访问</li>
+                <li><strong>随时删除</strong> — 您可以在应用设置中随时清除所有本地数据</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 第五节：第三方共享 -->
+    <div class="section fade-in">
+        <div class="section-header">
+            <div class="section-icon icon-red">🚫</div>
+            <h2>五、数据共享</h2>
+        </div>
+        <div class="section-body">
+            <p>我们<strong>绝不</strong>会与任何第三方共享您的个人数据。具体而言：</p>
+            <ul>
+                <li>❌ 不出售任何用户数据</li>
+                <li>❌ 不与广告商共享数据</li>
+                <li>❌ 不与数据分析公司共享数据</li>
+                <li>❌ 不向任何服务器上传数据</li>
+                <li>❌ 不进行任何形式的用户行为追踪</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 第六节：HealthKit -->
+    <div class="section fade-in">
+        <div class="section-header">
+            <div class="section-icon icon-pink">🍎</div>
+            <h2>六、Apple HealthKit</h2>
+        </div>
+        <div class="section-body">
+            <p>本应用严格遵守 Apple HealthKit 开发规范：</p>
+            <ul>
+                <li>仅在用户明确授权后读取健康数据</li>
+                <li>不将 HealthKit 数据用于广告或数据挖掘</li>
+                <li>不向 iCloud 或任何远程服务器存储 HealthKit 数据</li>
+                <li>不与第三方共享 HealthKit 数据</li>
+                <li>用户可随时在 iOS「设置 → 健康 → 数据访问与设备」中撤销授权</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 第七节：用户权利 -->
+    <div class="section fade-in">
+        <div class="section-header">
+            <div class="section-icon icon-gold">👤</div>
+            <h2>七、您的权利</h2>
+        </div>
+        <div class="section-body">
+            <p>您对自己的数据拥有完全的控制权：</p>
+            <ul>
+                <li><strong>访问权</strong> — 您可以随时在应用内查看所有已记录的压力和情绪数据</li>
+                <li><strong>删除权</strong> — 您可以在「设置 → 隐私与数据 → 清除所有数据」中一键删除所有本地数据</li>
+                <li><strong>权限控制</strong> — 您可以在 iOS 系统设置中随时开启或关闭 HealthKit 数据访问权限</li>
+                <li><strong>卸载清除</strong> — 卸载应用将自动删除所有本地存储的数据</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 第八节：儿童隐私 -->
+    <div class="section fade-in">
+        <div class="section-header">
+            <div class="section-icon icon-cyan">👶</div>
+            <h2>八、儿童隐私</h2>
+        </div>
+        <div class="section-body">
+            <p>本应用不面向 13 岁以下的儿童。我们不会故意收集 13 岁以下儿童的个人信息。如果您是家长或监护人，发现您的孩子在未经同意的情况下使用了本应用，请联系我们。</p>
+        </div>
+    </div>
+
+    <!-- 第九节：医疗免责 -->
+    <div class="section fade-in">
+        <div class="section-header">
+            <div class="section-icon icon-red">⚕️</div>
+            <h2>九、医疗免责声明</h2>
+        </div>
+        <div class="section-body">
+            <p>本应用<strong>不是医疗设备</strong>，提供的压力分析和健康建议仅供参考，不构成任何形式的医学诊断或治疗建议。如果您有健康方面的疑虑，请咨询专业医疗人员。</p>
+        </div>
+    </div>
+
+    <!-- 第十节：政策更新 -->
+    <div class="section fade-in">
+        <div class="section-header">
+            <div class="section-icon icon-purple">📝</div>
+            <h2>十、政策更新</h2>
+        </div>
+        <div class="section-body">
+            <p>我们可能会不定期更新本隐私政策。任何重大变更将通过应用内通知告知您。建议您定期查看本政策以了解最新信息。</p>
+            <p>本政策最后更新于：<strong>2026年3月28日</strong></p>
+        </div>
+    </div>
+
+    <!-- 第十一节：联系我们 -->
+    <div class="section fade-in">
+        <div class="section-header">
+            <div class="section-icon icon-cyan">📧</div>
+            <h2>十一、联系我们</h2>
+        </div>
+        <div class="section-body">
+            <p>如果您对本隐私政策有任何疑问或建议，欢迎通过以下方式联系我们：</p>
+            <ul>
+                <li><strong>邮箱</strong> — <a href="mailto:stressradar@example.com" style="color: var(--accent-cyan); text-decoration: none;">stressradar@example.com</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer fade-in">
+        <div class="footer-logo">
+            <span>⊕ 压力雷达 Stress Radar</span>
+        </div>
+        <p>© 2026 压力雷达. All rights reserved.</p>
+        <p style="margin-top: 8px;">用科技守护你的身心健康 💚</p>
+    </footer>
+</div>
+
+<script>
+    // 生成背景粒子
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 25; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        const size = Math.random() * 4 + 1;
+        const colors = ['rgba(0, 212, 255, 0.3)', 'rgba(79, 255, 176, 0.2)', 'rgba(168, 85, 247, 0.2)'];
+        particle.style.cssText = `
+            width: ${size}px;
+            height: ${size}px;
+            left: ${Math.random() * 100}%;
+            background: ${colors[Math.floor(Math.random() * colors.length)]};
+            animation-duration: ${Math.random() * 15 + 10}s;
+            animation-delay: ${Math.random() * 10}s;
+            box-shadow: 0 0 ${size * 2}px ${colors[Math.floor(Math.random() * colors.length)]};
+        `;
+        particlesContainer.appendChild(particle);
+    }
+
+    // 滚动渐入动画
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('fade-in');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.section').forEach(section => {
+        observer.observe(section);
+    });
+</script>
+
+</body>
+</html>
